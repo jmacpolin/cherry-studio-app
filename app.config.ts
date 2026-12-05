@@ -32,7 +32,9 @@ export default ({ config }: ConfigContext): ExpoConfig => {
         name,
         profile === 'production' &&
           process.env.EXPO_PUBLIC_STORYBOOK_ENABLED !== 'true' &&
-          service.enabled,
+          service.enabled &&
+          // EAS reporters send to `extra.eas.projectId`; without a project of our own, link none.
+          (!('requiresEasProject' in service) || Boolean(eas?.projectId)),
       ]),
     ),
   };
@@ -49,7 +51,11 @@ export default ({ config }: ConfigContext): ExpoConfig => {
     scheme: `cherrystudio${suffix.replace('.', '-')}`,
     updates: {
       ...config.updates,
-      enabled: profile !== 'development' && process.env.EXPO_PUBLIC_STORYBOOK_ENABLED !== 'true',
+      // Only our own EAS project's update URL may deliver code; without one, run the embedded bundle.
+      enabled:
+        Boolean(config.updates?.url) &&
+        profile !== 'development' &&
+        process.env.EXPO_PUBLIC_STORYBOOK_ENABLED !== 'true',
     },
     ios: {
       ...config.ios,

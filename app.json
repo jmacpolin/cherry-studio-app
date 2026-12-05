@@ -22,7 +22,6 @@
       "policy": "fingerprint"
     },
     "updates": {
-      "url": "https://u.expo.dev/80096eaf-3ad0-4b87-a466-15f04da1bacc",
       "checkAutomatically": "ON_LOAD",
       "fallbackToCacheTimeout": 0,
       "enableBsdiffPatchSupport": true
@@ -300,7 +299,6 @@
     },
     "extra": {
       "eas": {
-        "projectId": "80096eaf-3ad0-4b87-a466-15f04da1bacc",
         "build": {
           "experimental": {
             "ios": {

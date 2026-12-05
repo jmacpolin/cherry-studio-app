@@ -5,6 +5,15 @@ changes on iOS, Google Play, domestic Android stores, and the public APK distrib
 GitHub/GitCode. Existing installations must first install a new native package containing this client. Development and
 Storybook disable automatic OTA updates and continue using Metro.
 
+## EAS Project
+
+This fork pins no EAS project. Without `updates.url`, `app.config.ts` disables OTA updates, so
+builds run only their embedded bundle and never fetch code published to another project's
+channels; without `extra.eas.projectId`, production builds also leave out Observe and Insights. To
+ship your own updates, link an EAS project you own with `eas init` and then `eas update:configure`,
+which write both fields to `app.json`, and build a new native package. EAS commands that need a
+project ask you to link one first.
+
 ## Startup And Compatibility
 
 The native client checks asynchronously on cold launch, downloads a compatible update, and uses it

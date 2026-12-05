@@ -33,8 +33,11 @@ Installs never write patched or built package output back into the shared pnpm s
 contaminate other checkouts. Each checkout applies patches and runs dependency build scripts on a
 clean install.
 
-- Run one `pnpm install` at a time per checkout. Git hooks can start an install; wait for it before
-  starting another. Concurrent installs in the same directory apply patches twice to the same files.
+- Run one `pnpm install` at a time per checkout. Concurrent installs in the same directory apply
+  patches twice to the same files.
+- Git hooks never install dependencies, because an install runs dependency build scripts. After a
+  checkout or pull changes `package.json` or `pnpm-lock.yaml`, review the change and run
+  `pnpm install` yourself; `verifyDepsBeforeRun: warn` flags stale dependencies until you do.
 - `verifyDepsBeforeRun: warn` keeps `pnpm run` and `pnpm exec` from starting implicit installs.
   Install dependencies explicitly when they change. EAS already installs before fingerprinting;
   an implicit install during prebuild can reapply native patches and change that fingerprint.
