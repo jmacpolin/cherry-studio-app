@@ -5,10 +5,12 @@
   },
   "observe": {
     "enabled": true,
-    "nativePackage": "expo-observe"
+    "nativePackage": "expo-observe",
+    "requiresEasProject": true
   },
   "insights": {
     "enabled": true,
-    "nativePackage": "expo-insights"
+    "nativePackage": "expo-insights",
+    "requiresEasProject": true
   }
 }

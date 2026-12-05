@@ -2,7 +2,9 @@
 
 `reportingServices.json` centrally controls Sentry, EAS Observe, and EAS Insights. `app.config.ts`
 resolves its flags into `extra.reporting`; only the production profile enables reporting.
-Missing policy, development, preview, and Storybook configurations stay disabled.
+Missing policy, development, preview, and Storybook configurations stay disabled. Services marked
+`requiresEasProject` (Observe and Insights) report to `extra.eas.projectId`, so they also stay
+disabled, and unlinked, until that names an EAS project of our own.
 
 `configureReporting` starts Sentry at JS entry, before Router imports, and Observe at root layout,
 before screens mount. Insights starts natively. Business code keeps its existing logging and
